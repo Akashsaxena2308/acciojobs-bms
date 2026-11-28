@@ -23,3 +23,11 @@ public class BookmyshowApplication {
 // Locking
 
 // Successfully seat booking
+
+
+// Customer Endpoint
+// Customer Entity --> connect to bms_customer
+// Customer Types --> Input and View
+// Repository --> Customer Repository -- Add one derived query --> To Check Unique Email
+// Service --> Create / Get (id)
+// Controller --> User request --> Service
