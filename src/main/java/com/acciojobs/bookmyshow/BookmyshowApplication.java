@@ -31,3 +31,19 @@ public class BookmyshowApplication {
 // Repository --> Customer Repository -- Add one derived query --> To Check Unique Email
 // Service --> Create / Get (id)
 // Controller --> User request --> Service
+
+
+
+// THEATRE SEATS Endpoint
+// THEATRE SEAT ENTITY
+// THEATRE SEAT REPOSITORY
+// SERVICE --> LAYOUT --> 32 SEAT --> A,B,C,D --> 8 Seats --> A/B --> STANDARD, C/D --> PREMIUM
+// CONTROLLER --> CREATES A THEATHRE WITH ABOVE LAYOUT
+
+
+// MOVIE ID
+// THEATRE ID
+// START DATE
+// TIME
+// STANDARD SEAT PRICE
+// PREMIUM SEAT PRICE
