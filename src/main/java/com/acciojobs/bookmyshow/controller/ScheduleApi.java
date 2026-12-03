@@ -2,7 +2,6 @@ package com.acciojobs.bookmyshow.controller;
 
 import com.acciojobs.bookmyshow.model.ShowTypes;
 import com.acciojobs.bookmyshow.service.ScheduleService;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,3 +19,8 @@ public class ScheduleApi {
         return service.schedule(input);
     }
 }
+// HTML -- Structure Document --> DOM
+
+// CSS -- Style / Animations / Effects
+
+// JS -- User interactions / Updates DOM tree / Dynamic effects
