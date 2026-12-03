@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>Book My Show · Cinema tickets</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <script src="./cinema.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav active" href="./index.html" aria-current="page">Discover</a>
+            <span class="nav unavailable-nav" title="Available once ticket booking is implemented">My tickets</span>
+        </nav>
+        <button class="account" type="button" disabled title="Available once accounts are implemented">Sign in</button>
+    </div>
+</header>
+<main class="shell">
+    <div id="discovery">
+        <section id="hero" class="hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span aria-hidden="true"></span> In the spotlight</p>
+                <h1 id="page-title">Book My Show</h1>
+                <p id="featured-duration" hidden></p>
+                <p id="featured-description" class="synopsis" hidden></p>
+                <button type="button" id="featured-showtimes" class="primary" hidden>View showtimes <span aria-hidden="true">↗</span></button>
+            </div>
+            <div id="featured-movies" aria-label="Featured movies"></div>
+        </section>
+        <section class="catalogue" aria-labelledby="catalogue-heading">
+            <div class="section-head">
+                <div><p class="eyebrow">Movies in cinemas</p><h2 id="catalogue-heading">Now showing</h2></div>
+                <label class="filter-field">City<output>Pune</output></label>
+            </div>
+            <div class="date-controls">
+                <div id="discovery-dates" class="date-list" aria-label="Preferred screening date"></div>
+                <label class="filter-field">Calendar<input type="date" id="discovery-calendar"></label>
+            </div>
+            <p id="movie-status" role="status"></p>
+            <div id="movie-list" class="movie-grid"></div>
+        </section>
+    </div>
+    <section id="booking" hidden aria-labelledby="selected-title">
+        <button type="button" id="back-to-movies" class="back">← All films</button>
+        <div class="section-head booking-heading">
+            <div><p class="eyebrow">Showtimes &amp; seats</p><h2 id="selected-title"></h2></div>
+        </div>
+        <div class="booking-grid">
+            <div class="programme">
+                <div class="date-controls">
+                    <div id="show-dates" class="date-list" aria-label="Screening dates"></div>
+                    <label id="calendar-label" class="filter-field" hidden>Calendar<input type="date" id="show-calendar"></label>
+                </div>
+                <p id="show-status" role="status"></p>
+                <div id="show-list"></div>
+                <section id="seat-section" class="seat-section" hidden aria-label="Seat map">
+                    <p id="screening-detail" class="subtle"></p>
+                    <p id="seat-status" role="status"></p>
+                    <div id="seat-content" hidden>
+                        <div class="screen">SCREEN</div>
+                        <div id="seat-grid" class="seat-grid"></div>
+                        <div class="legend">
+                            <span><i class="legend-key"></i> Standard</span>
+                            <span><i class="legend-key premium"></i> Premium</span>
+                            <span><i class="legend-key selected"></i> Selected</span>
+                            <span><i class="legend-key unavailable"></i> Unavailable</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <aside class="summary">
+                <p class="eyebrow">Your selection</p>
+                <strong id="selection" aria-live="polite">Choose seats to preview the price</strong>
+                <p id="tier-summary" hidden></p>
+                <div class="summary-actions">
+                    <strong id="total" aria-live="polite"></strong>
+                    <button type="button" id="clear-selection" class="clear-selection" disabled>Clear selection</button>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+<footer class="shell"><span class="brand">Book My Show<span class="brand-dot">.</span></span><span>Cinema ticketing project · All showtimes in IST</span></footer>
+</body>
+</html>
