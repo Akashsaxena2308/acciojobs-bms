@@ -10,7 +10,32 @@ public class BookmyshowApplication {
 		SpringApplication.run(BookmyshowApplication.class, args);
 	}
 
+//	{
+//		HTML : {
+//			HEAD : {
+//				TITLE : "vlaue",
+//				LINK : "CONNECT TO CSS",
+//				SCRIPT : "LINKS JAVASCRIPT FILES"
+//			},
+//			BODY: {
+//				DIV#id1 : {},
+//				DIV#id2 : {},
+//				SCRIPT : "LINKS JAVASCRIPT FILES"
+//			},
+//		}
+//	}
+	// HTML.HEAD.BODY.DIV[id1]
+	// ID  --> Identify an element uniquely in DOM
+	// CLASS --> Can identify an element --> But Not necessarily unique
+
+	// Button1 -- Styling same
+	// Button2 -- Styling same
+
+
 }
+
+
+
 
 // User movie book
 

@@ -30,6 +30,7 @@ button:disabled { cursor: default; }
 .mark { display: inline-block; margin-right: 10px; color: var(--accent); transform: rotate(-12deg); }
 .header-detail { color: var(--muted); font-size: 14px; }
 main { padding-top: 26px; }
+
 .hero {
     display: flex;
     align-items: center;
@@ -39,6 +40,7 @@ main { padding-top: 26px; }
     border-radius: 17px;
     overflow: hidden;
 }
+
 .hero-copy { padding: 34px 5%; max-width: 570px; }
 .eyebrow { color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 7px; }
 .hero .eyebrow { color: #ffd0c6; }

@@ -162,6 +162,10 @@ function showFeaturedMovie(movie, artwork, movieButton, featureTab) {
     markSelected(document.getElementById("featured-movies"), featureTab);
 }
 
+// PAGE ---> Movies list --> Backend --> API Call
+// fetch --> GET API call --> "/bms/movies" --> Movies list
+// Button Card --> Movie image | Movie Title | Movie Duration
+
 // Fetch movies and build their cards and featured tabs using local artwork.
 async function loadMovies() {
     // DOM container receiving the generated buttons or venue groups.
@@ -368,6 +372,35 @@ function renderShowtimes(shows) {
         }
         venue.append(name, times);
         list.append(venue);
+    }
+}
+
+async function loadSeatMap(show) {
+    const request = ++seatRequest;
+    const status = document.getElementById("seat-status");
+    const content = document.getElementById("seat-content");
+    const detail = document.getElementById("screening-detail");
+
+    //DOCUMENT -- DOM --> Object --> Getters
+    // document.getElementId --> ID --> propertry
+
+    // status --> Object --> textContent --> "Loading seat"
+
+    selectedSeats = new Map();
+    document.getElementById("seat-section").hidden = false;
+    content.hidden = true;
+    status.textContent = "Loading seat";
+    detail.textContent = show.theatre + " . " + show.startAt.replace("T", " ") + " IST";
+
+    try {
+        const map = await getJson("/bms/shows/" + show.id + "/seat");
+        if(request!= seatRequest) return;
+        status.textContent = map.availableCount + " of " + map.seats.length + " seats available";
+        renderSeats(map.seats);
+        content.hidden = false;
+    }
+    catch (error) {
+        if(request === seatRequest) status.textContent = errorMessage(error);
     }
 }
 
