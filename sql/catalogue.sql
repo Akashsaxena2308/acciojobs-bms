@@ -73,3 +73,21 @@ CREATE TABLE IF NOT EXISTS bms_booking
     FOREIGN KEY (customer_id) REFERENCES bms_customer (id),
     FOREIGN KEY (show_id) REFERENCES bms_show (id)
 );
+
+CREATE TABLE IF NOT EXISTS bms_booking_line (
+                                                ref CHAR(36) NOT NULL,
+                                                seat_id BIGINT NOT NULL,
+                                                price INT NOT NULL,
+                                                PRIMARY KEY (ref, seat_id),
+                                                FOREIGN KEY (ref) REFERENCES bms_booking(ref),
+                                                FOREIGN KEY (seat_id) REFERENCES bms_show_seat(id)
+);
+
+CREATE TABLE IF NOT EXISTS bms_claim (
+                                         seat_id BIGINT PRIMARY KEY,
+                                         ref CHAR(36) NOT NULL,
+                                         deadline BIGINT NULL,
+                                         FOREIGN KEY (seat_id) REFERENCES bms_show_seat(id),
+                                         FOREIGN KEY (ref) REFERENCES bms_booking(ref)
+);
+

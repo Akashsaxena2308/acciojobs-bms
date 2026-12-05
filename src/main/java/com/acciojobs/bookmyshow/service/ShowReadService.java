@@ -2,18 +2,21 @@ package com.acciojobs.bookmyshow.service;
 
 import com.acciojobs.bookmyshow.entity.BmsShow;
 import com.acciojobs.bookmyshow.entity.BmsShowSeat;
+import com.acciojobs.bookmyshow.entity.HoldBooking;
+import com.acciojobs.bookmyshow.entity.HoldClaim;
+import com.acciojobs.bookmyshow.enums.SeatStatus;
 import com.acciojobs.bookmyshow.exception.BmsConflict;
 import com.acciojobs.bookmyshow.exception.BmsMissing;
 import com.acciojobs.bookmyshow.model.ShowTypes;
-import com.acciojobs.bookmyshow.repository.BmsMovieRepository;
-import com.acciojobs.bookmyshow.repository.BmsShowRepository;
-import com.acciojobs.bookmyshow.repository.BmsShowSeatRepository;
+import com.acciojobs.bookmyshow.repository.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +28,8 @@ public class ShowReadService {
     private final BmsMovieRepository movies;
     private final BmsShowRepository shows;
     private final BmsShowSeatRepository seatInventory;
+    private final HoldClaimRepository claims;
+    private final HoldBookingRepository bookings;
 
     // /bms/shows?movieId={movieId} --> When and Where a Show is available
     public List<ShowTypes.View> forMovie(long movieId){
@@ -51,12 +56,39 @@ public class ShowReadService {
             throw new BmsMissing("Show not available!");
         }
 
+        List<BmsShowSeat> inventory = seatInventory.findByShowIdOrderByPhysicalSeatLabelAsc(showId);
+
+        if(inventory.isEmpty()){
+            return new ShowTypes.MapView(showId, 0, List.of());
+        }
+
+        List<Long> seatIds = inventory.stream().map(BmsShowSeat::getId).toList();
+
+        Map<Long, HoldClaim> claimBySeat = new HashMap<>();
+
+        for(HoldClaim claim :  claims.findBySeatIdIn(seatIds)){
+            claimBySeat.put(claim.getSeatId(), claim);
+        }
+
+        long now = bookings.currentTimeMillis();
+        long available = 0;
         List<ShowTypes.Seat> rows = new ArrayList<>();
-        for(BmsShowSeat seat : seatInventory.findByShowIdOrderByPhysicalSeatLabelAsc(showId)){
+        for(BmsShowSeat seat : inventory){
+            SeatStatus status = seatStatus(claimBySeat.get(seat.getId()), now);
             rows.add(new ShowTypes.Seat(seat.getId(), seat.getPhysicalSeat().getId(), seat.getPhysicalSeat().getLabel(),
-                    seat.getPhysicalSeat().getTier(), seat.getPriceRupees(), seat.getStatus()));
+                    seat.getPhysicalSeat().getTier(), seat.getPriceRupees(), status));
         }
 
         return new ShowTypes.MapView(showId, seatInventory.countAvailable(showId), rows);
+    }
+
+    private SeatStatus seatStatus(HoldClaim claim, long now){
+        if(claim == null){
+            return SeatStatus.AVAILABLE;
+        }
+        if(claim.getDeadline() == null){
+            return SeatStatus.BOOKED;
+        }
+        return claim.getDeadline() > now ? SeatStatus.HELD : SeatStatus.AVAILABLE;
     }
 }
