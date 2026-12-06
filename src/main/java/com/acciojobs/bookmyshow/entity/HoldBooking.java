@@ -55,4 +55,12 @@ public class HoldBooking {
         this.expiresAt = expiresAt;
         this.createdAt = now;
     }
+
+    public void markConfirmed(){
+        state = "CONFIRMED";
+    }
+
+    public void markCancelled(){
+        state = "CANCELLED";
+    }
 }
