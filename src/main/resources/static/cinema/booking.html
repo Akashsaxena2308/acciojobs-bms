@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>Booking details · Book My Show</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
+    <script src="./tickets.js" defer></script>
+</head>
+<body data-booking-page="details">
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav" href="./index.html">Discover</a>
+            <a class="nav" href="./bookings.html">My bookings</a>
+            <a class="nav" href="./setup.html">Setup</a>
+        </nav>
+    </div>
+</header>
+<main class="shell ticketing-page">
+    <a class="back" id="back-to-bookings" href="./bookings.html">← My bookings</a>
+    <section class="ticketing-heading">
+        <h1>Booking details</h1>
+    </section>
+    <p id="booking-message" class="ticket-message" role="status"></p>
+    <section id="booking-details" class="ticket receipt" aria-labelledby="ticket-heading" hidden>
+        <div class="ticket-band">
+            <div><h2 id="ticket-heading">Your booking</h2><p id="ticket-ref" class="ticket-ref"></p></div>
+            <span id="ticket-state" class="state-pill"></span>
+        </div>
+        <dl class="ticket-meta">
+            <div><dt>Screening</dt><dd id="ticket-show"></dd></div>
+            <div id="ticket-expiry-row" hidden><dt>Hold expires</dt><dd id="ticket-expiry"></dd></div>
+        </dl>
+        <table class="ticket-seats">
+            <thead><tr><th scope="col">Seat</th><th scope="col">Saved price</th></tr></thead>
+            <tbody id="ticket-seats"></tbody>
+            <tfoot><tr><th scope="row">Booking total</th><td id="ticket-total"></td></tr></tfoot>
+        </table>
+        <div id="ticket-actions" class="ticket-actions" hidden>
+            <button id="cancel-ticket" type="button" class="ticket-button ticket-button-secondary" hidden>Cancel hold</button>
+            <p id="ticket-action-note"></p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

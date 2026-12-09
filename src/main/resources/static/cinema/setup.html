@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>Screening setup · Book My Show</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
+    <script src="./setup.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav" href="./index.html">Discover</a>
+            <a class="nav" href="./bookings.html">My bookings</a>
+            <a class="nav active" href="./setup.html" aria-current="page">Setup</a>
+        </nav>
+    </div>
+</header>
+<main class="shell ticketing-page">
+    <section class="ticketing-heading">
+        <h1>Screening setup</h1>
+        <p>Use these forms to create a screening and a customer for the booking demo.</p>
+    </section>
+    <div class="setup-grid">
+        <form class="ticket setup-form" id="create-movie">
+            <h2>Movie</h2>
+            <label>Title<input name="title" maxlength="120" required></label>
+            <label>Duration (minutes)<input name="durationMinutes" type="number" min="1" step="1" required></label>
+            <button class="ticket-button" type="submit">Add movie</button>
+            <p class="ticket-message" role="status"></p>
+        </form>
+        <form class="ticket setup-form" id="create-theatre">
+            <h2>Theatre</h2>
+            <label>Name<input name="name" maxlength="100" required></label>
+            <label>City<input name="city" maxlength="100" value="Pune" required></label>
+            <button class="ticket-button" type="submit">Add theatre</button>
+            <p class="ticket-message" role="status"></p>
+        </form>
+        <form class="ticket setup-form" id="create-layout">
+            <h2>Seat layout</h2>
+            <label>Theatre ID<input name="theatreId" type="number" min="1" step="1" required></label>
+            <button class="ticket-button" type="submit">Initialize seats</button>
+            <p class="ticket-message" role="status"></p>
+        </form>
+        <form class="ticket setup-form screening-form" id="create-screening">
+            <h2>Screening</h2>
+            <div class="field-pair">
+                <label>Movie ID<input name="movieId" type="number" min="1" step="1" required></label>
+                <label>Theatre ID<input name="theatreId" type="number" min="1" step="1" required></label>
+            </div>
+            <label>Showtime (IST)<input name="startsAt" type="datetime-local" required></label>
+            <div class="field-pair">
+                <label>Standard price (₹)<input name="standardPrice" type="number" min="1" step="1" required></label>
+                <label>Premium price (₹)<input name="premiumPrice" type="number" min="1" step="1" required></label>
+            </div>
+            <button class="ticket-button" type="submit">Create screening</button>
+            <p class="ticket-message" role="status"></p>
+        </form>
+        <form class="ticket setup-form" id="create-customer">
+            <h2>Demo customer</h2>
+            <label>Name<input name="name" maxlength="120" required></label>
+            <label>Email<input name="email" type="email" maxlength="120" required></label>
+            <button class="ticket-button" type="submit">Add customer</button>
+            <p class="ticket-message" role="status"></p>
+        </form>
+    </div>
+</main>
+</body>
+</html>

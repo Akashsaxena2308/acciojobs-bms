@@ -30,8 +30,10 @@ const currency = new Intl.NumberFormat("en-IN", {
 let movieRequest = 0;
 // Sequence number used to ignore outdated seat-map responses.
 let seatRequest = 0;
-// Show-seat ID -> selected seat data; this previews prices without booking.
+// Show-seat ID -> selected seat data for the current screening.
 let selectedSeats = new Map();
+let activeShow = null;
+let holdPending = false;
 
 // Send a GET request to our backend, reject HTTP errors, and decode the JSON response.
 async function getJson(path) {
@@ -234,6 +236,9 @@ function screeningDate(show) {
 // Invalidate earlier seat requests, clear the selection, and hide the old seat map.
 function clearSeatMap() {
     seatRequest++;
+    activeShow = null;
+    document.getElementById("hold-form").hidden = true;
+    document.getElementById("hold-message").textContent = "";
     selectedSeats = new Map();
     renderSelection();
     document.getElementById("seat-section").hidden = true;
@@ -375,7 +380,7 @@ function renderShowtimes(shows) {
     }
 }
 
-async function loadSeatMap(show) {
+async function loadSeatMap(show, preserveHoldMessage = false) {
     const request = ++seatRequest;
     const status = document.getElementById("seat-status");
     const content = document.getElementById("seat-content");
@@ -386,7 +391,11 @@ async function loadSeatMap(show) {
 
     // status --> Object --> textContent --> "Loading seat"
 
+    activeShow = null;
     selectedSeats = new Map();
+    document.getElementById("hold-form").hidden = true;
+    if (!preserveHoldMessage) document.getElementById("hold-message").textContent = "";
+    renderSelection();
     document.getElementById("seat-section").hidden = false;
     content.hidden = true;
     status.textContent = "Loading seat";
@@ -396,8 +405,10 @@ async function loadSeatMap(show) {
         const map = await getJson("/bms/shows/" + show.id + "/seat");
         if(request!= seatRequest) return;
         status.textContent = map.availableCount + " of " + map.seats.length + " seats available";
+        activeShow = show;
         renderSeats(map.seats);
         content.hidden = false;
+        document.getElementById("hold-form").hidden = false;
     }
     catch (error) {
         if(request === seatRequest) status.textContent = errorMessage(error);
@@ -428,6 +439,13 @@ function renderSeats(seats) {
         button.setAttribute("aria-label", button.title);
         // Toggle this seat locally, then refresh the price summary.
         button.onclick = function () {
+            if (holdPending) return;
+            const message = document.getElementById("hold-message");
+            message.textContent = "";
+            if (!selectedSeats.has(seat.showSeatId) && selectedSeats.size >= 8) {
+                message.textContent = "Choose at most eight seats.";
+                return;
+            }
             if (selectedSeats.has(seat.showSeatId)) {
                 selectedSeats.delete(seat.showSeatId);
             } else {
@@ -469,7 +487,8 @@ function renderSelection() {
     breakdown.textContent = hasSelection
         ? "Standard: " + currency.format(standard) + " · Premium: " + currency.format(premium)
         : "";
-    document.getElementById("clear-selection").disabled = !hasSelection;
+    document.getElementById("clear-selection").disabled = !hasSelection || holdPending;
+    document.getElementById("hold-submit").disabled = !activeShow || !hasSelection || holdPending;
 }
 
 // Return to movie discovery and prevent pending responses from restoring old content.
@@ -482,6 +501,47 @@ document.getElementById("back-to-movies").onclick = function () {
     const selectedMovie = document.querySelector('.movie[aria-pressed="true"]');
     if (selectedMovie) selectedMovie.focus();
 };
+
+document.getElementById("clear-selection").onclick = function () {
+    if (holdPending) return;
+    selectedSeats.clear();
+    for (const button of document.querySelectorAll("#seat-grid button[aria-pressed='true']")) {
+        button.setAttribute("aria-pressed", "false");
+    }
+    document.getElementById("hold-message").textContent = "";
+    renderSelection();
+};
+
+const holdForm = document.getElementById("hold-form");
+document.getElementById("hold-customer").value = BookingApi.customerId();
+
+holdForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const customerId = document.getElementById("hold-customer").value;
+    const show = activeShow;
+    if (holdPending || !show || !selectedSeats.size || !BookingApi.validCustomerId(customerId)) return;
+
+    const message = document.getElementById("hold-message");
+    holdPending = true;
+    BookingApi.rememberCustomer(customerId);
+    renderSelection();
+    message.textContent = "Placing the hold…";
+    try {
+        const hold = await BookingApi.request("/bms/shows/" + show.id + "/holds", {
+            customerId: Number(customerId),
+            showSeatIds: Array.from(selectedSeats.keys())
+        });
+        window.location.assign(BookingApi.href(hold.ref, customerId));
+    } catch (error) {
+        if (activeShow === show) {
+            message.textContent = error.message;
+            if (error.status === 409) await loadSeatMap(show, true);
+        }
+    } finally {
+        holdPending = false;
+        renderSelection();
+    }
+});
 
 // Initialise the date controls, then request the movie catalogue on page load.
 prepareDiscoveryDates();

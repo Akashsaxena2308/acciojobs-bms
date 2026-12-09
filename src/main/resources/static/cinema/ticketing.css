@@ -1,0 +1,72 @@
+.ticketing-page { max-width: 940px; padding-bottom: 44px; }
+.ticketing-heading { margin: 14px 0 24px; }
+.ticketing-heading h1 {
+    margin: 0 0 8px; font: 600 clamp(38px, 6vw, 60px)/1.04 Georgia, serif; letter-spacing: -.04em;
+}
+.ticketing-heading p { color: var(--muted); margin: 0; }
+.ticket { min-width: 0; background: #fffdfa; border: 1px solid var(--line); border-radius: 12px; }
+.customer-picker, .hold-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.hold-form { margin-top: 18px; }
+.customer-picker label, .hold-form label, .setup-form label { font-size: .86rem; font-weight: 680; }
+.hold-form label, .setup-form label { display: grid; gap: 4px; }
+.customer-picker input { max-width: 140px; }
+.hold-form input { max-width: 130px; }
+.customer-picker input, .hold-form input, .setup-form input {
+    width: 100%; min-width: 0; min-height: 41px; padding: 7px 9px; background: white;
+    border: 1px solid #baa7b4; border-radius: 7px;
+}
+.ticket-button {
+    min-height: 41px; width: fit-content; padding: 8px 13px; border-radius: 7px;
+    border: 1px solid var(--selected); background: var(--selected); color: white; font-weight: 700;
+}
+.ticket-button:hover:not(:disabled) { background: #7a3154; }
+.ticket-button:disabled { opacity: .55; }
+.ticket-button-secondary { background: white; color: var(--selected); }
+.ticket-button-secondary:hover:not(:disabled) { background: #f6e8ef; }
+.ticket-message, .summary [role="status"] { overflow-wrap: anywhere; }
+.ticket-list { display: grid; gap: 11px; margin-top: 20px; }
+.ticket-row {
+    display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 16px 19px;
+    color: var(--ink); text-decoration: none;
+}
+.ticket-row:hover { border-color: var(--accent); }
+.ticket-row strong { font-size: 1.1rem; }
+.ticket-row p, .ticket-ref { margin: 4px 0; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+.ticket-ref { font-family: ui-monospace, monospace; }
+.state-pill {
+    flex: none; align-self: start; border-radius: 100px; padding: 4px 9px; font-size: .81rem;
+    font-weight: 750; background: #eee2eb; color: #59304b;
+}
+.state-pill[data-state="HELD"] { background: #ffefcd; color: #6b4209; }
+.state-pill[data-state="CONFIRMED"] { background: #ddf4e8; color: #185741; }
+.state-pill[data-state="CANCELLED"], .state-pill[data-state="EXPIRED"] { background: #ffe5e5; color: #822a38; }
+.receipt { max-width: 690px; overflow: hidden; }
+.ticket-band {
+    display: flex; justify-content: space-between; gap: 12px; padding: 22px; color: white;
+    background: linear-gradient(120deg, #321734, #5a2b4a); border-radius: 11px 11px 0 0;
+}
+.ticket-band > div { min-width: 0; }
+.ticket-band h2 { font-size: 30px; }
+.ticket-band .ticket-ref { color: #f4dbe7; }
+.ticket-meta { display: flex; flex-wrap: wrap; gap: 15px 35px; margin: 0; padding: 20px 22px; }
+.ticket-meta dt { font-size: .84rem; color: var(--muted); }
+.ticket-meta dd { margin: 2px 0 0; font-weight: 700; }
+.ticket-seats { width: 100%; border-collapse: collapse; text-align: left; }
+.ticket-seats tr { border-top: 1px solid var(--line); }
+.ticket-seats th, .ticket-seats td { padding: 10px 22px; }
+.ticket-seats th:last-child, .ticket-seats td:last-child { text-align: right; }
+.ticket-seats tfoot { background: #f9eff4; font-weight: 750; }
+.ticket-seats tfoot th { text-align: left; }
+.ticket-actions { padding: 16px 22px; border-top: 1px solid var(--line); }
+.ticket-actions p { font-size: .85rem; color: var(--muted); margin: 8px 0 0; }
+.ticket-actions p:empty { display: none; }
+.setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.setup-form { display: grid; gap: 10px; align-content: start; padding: 17px; }
+.setup-form h2 { font-size: 26px; }
+.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 620px) {
+    .masthead { flex-wrap: wrap; padding-block: 9px; gap: 7px 14px; }
+    .setup-grid { grid-template-columns: 1fr; }
+    .ticket-band, .ticket-meta { padding: 16px; }
+    .ticket-seats th, .ticket-seats td { padding-inline: 16px; }
+}

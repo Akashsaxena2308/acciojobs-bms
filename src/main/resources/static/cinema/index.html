@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#321734">
     <title>Book My Show · Cinema tickets</title>
     <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
     <script src="./cinema.js" defer></script>
 </head>
 <body>
@@ -14,9 +16,9 @@
         <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
         <nav aria-label="Main navigation">
             <a class="nav active" href="./index.html" aria-current="page">Discover</a>
-            <span class="nav unavailable-nav" title="Available once ticket booking is implemented">My tickets</span>
+            <a class="nav" href="./bookings.html">My bookings</a>
+            <a class="nav" href="./setup.html">Setup</a>
         </nav>
-        <button class="account" type="button" disabled title="Available once accounts are implemented">Sign in</button>
     </div>
 </header>
 <main class="shell">
@@ -80,6 +82,11 @@
                     <strong id="total" aria-live="polite"></strong>
                     <button type="button" id="clear-selection" class="clear-selection" disabled>Clear selection</button>
                 </div>
+                <form id="hold-form" class="hold-form" hidden>
+                    <label>Demo customer ID<input id="hold-customer" type="number" min="1" step="1" required></label>
+                    <button id="hold-submit" type="submit" class="ticket-button" disabled>Hold selected seats</button>
+                </form>
+                <p id="hold-message" role="status"></p>
             </aside>
         </div>
     </section>

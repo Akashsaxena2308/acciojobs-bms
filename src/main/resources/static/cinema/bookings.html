@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>My bookings · Book My Show</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
+    <script src="./tickets.js" defer></script>
+</head>
+<body data-booking-page="list">
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav" href="./index.html">Discover</a>
+            <a class="nav active" href="./bookings.html" aria-current="page">My bookings</a>
+            <a class="nav" href="./setup.html">Setup</a>
+        </nav>
+    </div>
+</header>
+<main class="shell ticketing-page">
+    <section class="ticketing-heading">
+        <h1>My bookings</h1>
+        <p>Open a booking to see the seats, saved prices, and current booking status.</p>
+    </section>
+    <form class="customer-picker" id="customer-picker">
+        <label for="lookup-customer">Demo customer ID</label>
+        <input id="lookup-customer" name="customerId" type="number" min="1" step="1" required>
+        <button type="submit" class="ticket-button">Find bookings</button>
+    </form>
+    <p id="booking-message" class="ticket-message" role="status"></p>
+    <section id="booking-list" class="ticket-list" aria-label="Booking results"></section>
+</main>
+</body>
+</html>
