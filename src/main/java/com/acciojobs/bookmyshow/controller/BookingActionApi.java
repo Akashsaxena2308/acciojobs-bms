@@ -15,11 +15,11 @@ public class BookingActionApi {
 
     private final SeatHoldService service;
 
-//    @PostMapping("/{ref}/confirm")
-//    public HoldTypes.BookingActionView confirm(@PathVariable("ref") String ref,
-//                                              @Valid @RequestBody HoldTypes.BookingActionInput input){
-//        return service.confirm(ref, input.customerId());
-//    }
+    @PostMapping("/{ref}/confirm")
+    public HoldTypes.BookingActionView confirm(@PathVariable("ref") String ref,
+                                              @Valid @RequestBody HoldTypes.BookingActionInput input){
+        return service.confirm(ref, input.customerId());
+    }
 
     @PostMapping("/{ref}/cancel")
     public HoldTypes.CancellationView cancel(@PathVariable("ref") String ref,

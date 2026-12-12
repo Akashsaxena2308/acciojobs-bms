@@ -35,6 +35,6 @@ Register for workshop 999 → 404. Omit the attendee ID or pass 0 → 400.
 // WORKSHOP ID -- input
 // WORKSHOP ID --> CHECK IF WORKSHOPS EXISTS --> findById --> Workshop --> New Respository 
 // COUNT --> REGISTRATION --> New Respository --> countByWorkShopId --> returns count of row having given workshop id in Registration table(JPA)
-// WORKSHOP CAPACITY - COUNT --> AVAILABILITY --> RETURN AS RESPONSE
+// WORKSHOP CAPACITY - COUNT --> AVAILABILI-TY --> RETURN AS RESPONSE
 
 // REGISTRATION
