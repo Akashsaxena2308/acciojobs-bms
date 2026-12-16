@@ -161,7 +161,7 @@ public class SeatHoldService {
         }
 
         for(HoldLine line : owned){
-            seats.findForUpdate(line.getShowSeat().getId(), line.getShowSeat().getShow().getId())
+            seats.findForUpdate(line.getShowSeat().getShow().getId(), line.getShowSeat().getId())
                     .orElseThrow(() -> new BmsMissing("Show seat not found!"));
         }
 
@@ -184,8 +184,9 @@ public class SeatHoldService {
             return new HoldTypes.CancellationView(ref, "CANCELLED");
         }
 
-        if(!"CONFIRMED".equals(booking.getState()) || !"HELD".equals(booking.getState()) || bookings.countFutureShows(booking.getShowId()) == 0){
-            throw new BmsConflict("This booking cannot be confirmed!");
+        if ((!"CONFIRMED".equals(booking.getState()) && !"HELD".equals(booking.getState()))
+                || bookings.countFutureShows(booking.getShowId()) == 0) {
+            throw new BmsConflict("This booking cannot be cancelled!");
         }
 
         for(long seatId : seatIds){

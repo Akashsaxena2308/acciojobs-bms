@@ -80,9 +80,10 @@ function initBookingDetails() {
     const customerId = params.get("customerId") || BookingApi.customerId();
     const path = "/bms/bookings/" + encodeURIComponent(ref);
     const receipt = document.getElementById("booking-details");
+    const confirm = document.getElementById("confirm-ticket");
     const cancel = document.getElementById("cancel-ticket");
-    const note = document.getElementById("ticket-action-note");
     const actions = document.getElementById("ticket-actions");
+    let actionPending = false;
     if (!ref || !BookingApi.validCustomerId(customerId)) {
         bookingMessage.textContent = "Open a booking from My bookings.";
         return;
@@ -112,15 +113,11 @@ function initBookingDetails() {
         }
         document.getElementById("ticket-total").textContent = bookingMoney.format(booking.totalRupees);
 
-        const single = booking.seats.length === 1;
         const confirmed = booking.state === "CONFIRMED";
-        cancel.hidden = !(single && (held || confirmed));
+        confirm.hidden = !held;
+        cancel.hidden = !(held || confirmed);
         cancel.textContent = held ? "Cancel hold" : "Cancel booking";
-        note.textContent = held
-            ? (single ? "Confirmation will be added in the next offline class."
-                : "Group confirmation and cancellation will be added in the next offline class.")
-            : (!single && confirmed ? "Group cancellation will be added in the next offline class." : "");
-        actions.hidden = cancel.hidden && !note.textContent;
+        actions.hidden = confirm.hidden && cancel.hidden;
         receipt.hidden = false;
     }
 
@@ -135,16 +132,31 @@ function initBookingDetails() {
         }
     }
 
-    cancel.addEventListener("click", async () => {
-        if (!window.confirm("Release this seat?")) return;
+    async function runBookingAction(action) {
+        if (actionPending) return;
+        actionPending = true;
+        confirm.disabled = true;
         cancel.disabled = true;
         try {
-            await BookingApi.request(path + "/cancel", { customerId: Number(customerId) });
+            await BookingApi.request(path + "/" + action, {
+                customerId: Number(customerId)
+            });
             await loadDetails();
         } catch (error) {
             bookingMessage.textContent = error.message;
         } finally {
+            actionPending = false;
+            confirm.disabled = false;
             cancel.disabled = false;
+        }
+    }
+
+    confirm.addEventListener("click", function () {
+        void runBookingAction("confirm");
+    });
+    cancel.addEventListener("click", function () {
+        if (window.confirm("Release all seats in this booking?")) {
+            void runBookingAction("cancel");
         }
     });
     void loadDetails();
