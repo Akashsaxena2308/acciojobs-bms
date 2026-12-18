@@ -513,29 +513,33 @@ document.getElementById("clear-selection").onclick = function () {
 };
 
 const holdForm = document.getElementById("hold-form");
-document.getElementById("hold-customer").value = BookingApi.customerId();
 
 holdForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const customerId = document.getElementById("hold-customer").value;
     const show = activeShow;
-    if (holdPending || !show || !selectedSeats.size || !BookingApi.validCustomerId(customerId)) return;
+    if (holdPending || !show || !selectedSeats.size) return;
 
     const message = document.getElementById("hold-message");
+    if (!BookingApi.token()) {
+        BookingApi.showSignIn(message, "Sign in to hold your selected seats.");
+        return;
+    }
     holdPending = true;
-    BookingApi.rememberCustomer(customerId);
     renderSelection();
     message.textContent = "Placing the hold…";
     try {
         const hold = await BookingApi.request("/bms/shows/" + show.id + "/holds", {
-            customerId: Number(customerId),
             showSeatIds: Array.from(selectedSeats.keys())
         });
-        window.location.assign(BookingApi.href(hold.ref, customerId));
+        window.location.assign(BookingApi.href(hold.ref));
     } catch (error) {
         if (activeShow === show) {
-            message.textContent = error.message;
-            if (error.status === 409) await loadSeatMap(show, true);
+            if (error.status === 401) {
+                BookingApi.showSignIn(message);
+            } else {
+                message.textContent = error.message;
+                if (error.status === 409) await loadSeatMap(show, true);
+            }
         }
     } finally {
         holdPending = false;

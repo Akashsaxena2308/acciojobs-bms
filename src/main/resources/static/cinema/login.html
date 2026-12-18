@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>Sign in · Book My Show</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
+    <script src="./login.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">◧</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav" href="./index.html">Discover</a>
+            <a class="nav" href="./bookings.html">My bookings</a>
+            <a class="nav" href="./setup.html" hidden>Setup</a>
+            <a id="nav-sign-out" class="nav" href="./index.html" hidden>Sign out</a>
+        </nav>
+    </div>
+</header>
+<main class="shell ticketing-page">
+    <section class="ticketing-heading">
+        <h1>Sign in</h1>
+        <p>Use your cinema account to hold seats and manage your bookings.</p>
+    </section>
+    <form id="login-form" class="ticket setup-form login-form">
+        <label>Email<input id="email" name="email" type="email" autocomplete="username" maxlength="120" required></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
+        <button class="ticket-button" type="submit">Sign in</button>
+        <p id="login-message" class="ticket-message" role="status"></p>
+    </form>
+</main>
+</body>
+</html>

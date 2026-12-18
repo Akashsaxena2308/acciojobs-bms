@@ -1,5 +1,21 @@
 "use strict";
 
+const setupStatus = document.getElementById("setup-access");
+const setupGrid = document.getElementById("setup-grid");
+
+function showSetupAccess() {
+    setupGrid.hidden = !BookingApi.isAdmin();
+    setupStatus.textContent = "";
+    if (!BookingApi.token()) {
+        BookingApi.showSignIn(setupStatus, "Sign in with an admin account to open Setup.");
+    } else if (setupGrid.hidden) {
+        setupStatus.textContent = "Setup is available to administrators.";
+    }
+}
+
+showSetupAccess();
+window.addEventListener("pageshow", showSetupAccess);
+
 function setupForm(id, endpoint, payload, afterSave) {
     const form = document.getElementById(id);
     const button = form.querySelector("button");
@@ -13,7 +29,12 @@ function setupForm(id, endpoint, payload, afterSave) {
             const result = await BookingApi.request(endpoint(fields), payload(fields));
             status.textContent = afterSave(result);
         } catch (error) {
-            status.textContent = error.message;
+            if (error.status === 401) showSetupAccess();
+            else if (error.status === 400 && id === "create-customer") {
+                status.textContent = "Check the name, email and password. Passwords can use up to 72 UTF-8 bytes.";
+            } else {
+                status.textContent = error.message;
+            }
         } finally {
             button.disabled = false;
         }
@@ -51,8 +72,10 @@ setupForm("create-screening", () => "/bms/schedule", fields => ({
 }), show => "Screening created · ID " + show.id);
 
 setupForm("create-customer", () => "/bms/customer", fields => ({
-    name: fields.get("name").trim(), email: fields.get("email").trim()
+    name: fields.get("name").trim(),
+    email: fields.get("email").trim(),
+    password: fields.get("password")
 }), customer => {
-    BookingApi.rememberCustomer(customer.id);
-    return "Demo customer created · ID " + customer.id;
+    document.getElementById("create-customer").reset();
+    return "Customer created · ID " + customer.id;
 });

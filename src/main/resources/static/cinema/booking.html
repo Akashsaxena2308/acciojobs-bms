@@ -17,7 +17,9 @@
         <nav aria-label="Main navigation">
             <a class="nav" href="./index.html">Discover</a>
             <a class="nav" href="./bookings.html">My bookings</a>
-            <a class="nav" href="./setup.html">Setup</a>
+            <a class="nav" href="./setup.html" hidden>Setup</a>
+            <a id="nav-sign-in" class="nav" href="./login.html">Sign in</a>
+            <a id="nav-sign-out" class="nav" href="./index.html" hidden>Sign out</a>
         </nav>
     </div>
 </header>
@@ -33,7 +35,9 @@
             <span id="ticket-state" class="state-pill"></span>
         </div>
         <dl class="ticket-meta">
-            <div><dt>Screening</dt><dd id="ticket-show"></dd></div>
+            <div id="ticket-show-row"><dt>Screening</dt><dd id="ticket-show"></dd></div>
+            <div id="ticket-venue-row" hidden><dt>Venue</dt><dd id="ticket-venue"></dd></div>
+            <div id="ticket-showtime-row" hidden><dt>Showtime</dt><dd id="ticket-showtime"></dd></div>
             <div id="ticket-expiry-row" hidden><dt>Hold expires</dt><dd id="ticket-expiry"></dd></div>
         </dl>
         <table class="ticket-seats">

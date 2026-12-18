@@ -17,7 +17,9 @@
         <nav aria-label="Main navigation">
             <a class="nav" href="./index.html">Discover</a>
             <a class="nav active" href="./bookings.html" aria-current="page">My bookings</a>
-            <a class="nav" href="./setup.html">Setup</a>
+            <a class="nav" href="./setup.html" hidden>Setup</a>
+            <a id="nav-sign-in" class="nav" href="./login.html">Sign in</a>
+            <a id="nav-sign-out" class="nav" href="./index.html" hidden>Sign out</a>
         </nav>
     </div>
 </header>
@@ -26,11 +28,6 @@
         <h1>My bookings</h1>
         <p>Open a booking to see the seats, saved prices, and current booking status.</p>
     </section>
-    <form class="customer-picker" id="customer-picker">
-        <label for="lookup-customer">Demo customer ID</label>
-        <input id="lookup-customer" name="customerId" type="number" min="1" step="1" required>
-        <button type="submit" class="ticket-button">Find bookings</button>
-    </form>
     <p id="booking-message" class="ticket-message" role="status"></p>
     <section id="booking-list" class="ticket-list" aria-label="Booking results"></section>
 </main>

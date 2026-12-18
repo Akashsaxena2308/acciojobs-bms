@@ -5,13 +5,10 @@
 }
 .ticketing-heading p { color: var(--muted); margin: 0; }
 .ticket { min-width: 0; background: #fffdfa; border: 1px solid var(--line); border-radius: 12px; }
-.customer-picker, .hold-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
 .hold-form { margin-top: 18px; }
-.customer-picker label, .hold-form label, .setup-form label { font-size: .86rem; font-weight: 680; }
-.hold-form label, .setup-form label { display: grid; gap: 4px; }
-.customer-picker input { max-width: 140px; }
-.hold-form input { max-width: 130px; }
-.customer-picker input, .hold-form input, .setup-form input {
+.setup-form label { display: grid; gap: 4px; font-size: .86rem; font-weight: 680; }
+.login-form { max-width: 440px; }
+.setup-form input {
     width: 100%; min-width: 0; min-height: 41px; padding: 7px 9px; background: white;
     border: 1px solid #baa7b4; border-radius: 7px;
 }
