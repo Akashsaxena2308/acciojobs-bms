@@ -9,7 +9,8 @@ public class CustomerTypes {
 
     //Controller Input
     public record Input(@NotBlank @Size(max=120) String name,
-                       @NotBlank @Email @Size(max=120) String email){
+                       @NotBlank @Email @Size(max=120) String email,
+                       @NotBlank @Size(max = 72) String password){
 
     }
 

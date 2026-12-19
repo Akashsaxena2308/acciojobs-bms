@@ -9,8 +9,7 @@ import java.util.List;
 
 public class HoldTypes {
 
-    public record Input(@NotNull @Positive Long customerId,
-                        @NotEmpty @Size(max = 8) List<@NotNull @Positive Long> showSeatIds) {
+    public record Input(@NotEmpty @Size(max = 8) List<@NotNull @Positive Long> showSeatIds) {
 
     }
 
@@ -23,10 +22,6 @@ public class HoldTypes {
                        List<SeatPrice> showSeatIds,
                        int totalRupees,
                        long expiresAt) {
-
-    }
-
-    public record BookingActionInput(@NotNull @Positive Long customerId) {
 
     }
 

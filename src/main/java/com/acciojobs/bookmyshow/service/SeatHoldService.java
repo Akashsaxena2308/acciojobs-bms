@@ -30,9 +30,9 @@ public class SeatHoldService {
     private final HoldClaimRepository claims;
     private final BmsCustomerRepository customers;
 
-    public HoldTypes.View hold(long showId, HoldTypes.@NonNull Input input){
+    public HoldTypes.View hold(long showId, long customerId, HoldTypes.@NonNull Input input){
 
-        if(!customers.existsById(input.customerId())){
+        if(!customers.existsById(customerId)){
             throw new BmsMissing("Customer not found!");
         }
 
@@ -61,7 +61,7 @@ public class SeatHoldService {
         long expiresAt = now + 300_000L;
         String ref = UUID.randomUUID().toString();
 
-        bookings.saveAndFlush(new HoldBooking(ref, input.customerId(), showId, "HELD", expiresAt, now));
+        bookings.saveAndFlush(new HoldBooking(ref, customerId, showId, "HELD", expiresAt, now));
 
         for(HoldTypes.SeatPrice seat : selected){
             long seatId = seat.showSeatId();
