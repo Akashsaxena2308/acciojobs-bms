@@ -3,11 +3,19 @@
 const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");
 const loginButton = loginForm.querySelector("button");
+const loginParams = new URLSearchParams(window.location.search);
+const returnTo = loginParams.get("next");
+
+if (returnTo) {
+    document.getElementById("login-register").href = "./register.html?" + new URLSearchParams({ next: returnTo });
+}
+if (loginParams.get("registered") === "1") {
+    loginMessage.textContent = "Account created. Sign in to continue.";
+}
 
 function afterLogin() {
-    const next = new URLSearchParams(window.location.search).get("next");
-    if (next?.startsWith("/cinema/")) {
-        const destination = new URL(next, window.location.href);
+    if (returnTo?.startsWith("/cinema/")) {
+        const destination = new URL(returnTo, window.location.href);
         const cinema = new URL("./", window.location.href);
         const allowed = ["index.html", "bookings.html", "booking.html", "setup.html"];
         const relativePage = destination.pathname.slice(cinema.pathname.length);

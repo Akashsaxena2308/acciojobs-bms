@@ -3,7 +3,8 @@
 const BookingApi = {
     async request(path, body, method = body === undefined ? "GET" : "POST") {
         const headers = {};
-        const token = path === "/bms/auth/login" ? null : this.token();
+        const publicRequest = method === "POST" && (path === "/bms/auth/login" || path === "/bms/customer");
+        const token = publicRequest ? null : this.token();
         if (token) headers.Authorization = "Bearer " + token;
 
         const options = { method, headers };
@@ -47,6 +48,8 @@ const BookingApi = {
     updateNavigation() {
         const signIn = document.getElementById("nav-sign-in");
         if (signIn) signIn.hidden = Boolean(this.token());
+        const register = document.getElementById("nav-register");
+        if (register) register.hidden = Boolean(this.token());
         const signOut = document.getElementById("nav-sign-out");
         if (signOut) signOut.hidden = !this.token();
         const setup = document.querySelector('nav a[href="./setup.html"]');

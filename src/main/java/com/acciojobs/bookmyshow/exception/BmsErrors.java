@@ -25,12 +25,15 @@ public class BmsErrors {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    ResponseEntity<ErrorBody> integrity(DataIntegrityViolationException exception){
-        return ResponseEntity.status(409).body(new ErrorBody(exception.getMessage()));
+    ResponseEntity<ErrorBody> integrity(){
+        return ResponseEntity.status(409).body(new ErrorBody("The request conflicts with existing data."));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<ErrorBody> invalid(MethodArgumentNotValidException exception){
+        if (exception.getBindingResult().hasFieldErrors("password")) {
+            return ResponseEntity.badRequest().body(new ErrorBody("Check the password and try again."));
+        }
         return ResponseEntity.status(400).body(new ErrorBody(exception.getMessage()));
     }
 }

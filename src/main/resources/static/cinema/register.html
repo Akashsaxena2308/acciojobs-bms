@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#321734">
+    <title>Create account Â· Book My Show</title>
+    <link rel="stylesheet" href="./cinema.css">
+    <link rel="stylesheet" href="./ticketing.css">
+    <script src="./booking-api.js" defer></script>
+    <script src="./register.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell masthead">
+        <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">â—§</span>Book My Show<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a class="nav" href="./index.html">Discover</a>
+            <a class="nav" href="./bookings.html">My bookings</a>
+        </nav>
+    </div>
+</header>
+<main class="shell ticketing-page">
+    <section class="ticketing-heading">
+        <h1>Create account</h1>
+    </section>
+    <form id="register-form" class="ticket setup-form login-form" method="post">
+        <label>Name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email<input name="email" type="email" autocomplete="username" maxlength="120" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" maxlength="72" required></label>
+        <button class="ticket-button" type="submit">Create account</button>
+        <p id="register-message" class="ticket-message" role="status"></p>
+        <p>Already have an account? <a id="register-sign-in" href="./login.html">Sign in</a>.</p>
+    </form>
+</main>
+</body>
+</html>

@@ -9,9 +9,12 @@ import com.acciojobs.bookmyshow.repository.BmsAccountRepository;
 import com.acciojobs.bookmyshow.repository.BmsCustomerRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 @Service
@@ -24,6 +27,10 @@ public class BmsCustomerService {
     private final PasswordEncoder encoder;
 
     public CustomerTypes.View create(CustomerTypes.Input input){
+        if (input.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password must be at most 72 UTF-8 bytes");
+        }
+
         String email = input.email().strip().toLowerCase(Locale.ROOT);
 
         if(repository.existsByEmail(email)){

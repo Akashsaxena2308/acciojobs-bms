@@ -56,7 +56,7 @@ public class BmsSecurity {
 
 
     // VALIDATIONS
-    // LOGIN ENDPOINT --> ALLOWED
+    // LOGIN AND CUSTOMER REGISTRATION --> PUBLIC
     // MOVIES, SHOW SEATS --> GET --> ALLOWED
     // BOOKING, HOLD --> AUTHENTICATED
     // MOVIES, THEATRE, SHOWS --> POST --> ADMIN
@@ -76,11 +76,11 @@ public class BmsSecurity {
                 .authorizeHttpRequests(routes -> routes
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/cinema/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/bms/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/bms/auth/login", "/bms/customer").permitAll()
                         .requestMatchers(HttpMethod.GET, "/bms/movies", "/bms/movies/*",
                                 "/bms/theatre/*", "/bms/shows", "/bms/shows/*/seat").permitAll()
                         .requestMatchers(HttpMethod.POST, "/bms/movies",  "/bms/theatre",  "/bms/theatres/*/layout",
-                                "/bms/schedule", "/bms/customer").hasRole("ADMIN")
+                                "/bms/schedule").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/bms/customer/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/bms/shows/*/holds").authenticated()
                         .requestMatchers("/bms/bookings", "/bms/bookings/**").authenticated()

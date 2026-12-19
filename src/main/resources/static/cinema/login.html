@@ -27,11 +27,12 @@
         <h1>Sign in</h1>
         <p>Use your cinema account to hold seats and manage your bookings.</p>
     </section>
-    <form id="login-form" class="ticket setup-form login-form">
+    <form id="login-form" class="ticket setup-form login-form" method="post">
         <label>Email<input id="email" name="email" type="email" autocomplete="username" maxlength="120" required></label>
         <label>Password<input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required></label>
         <button class="ticket-button" type="submit">Sign in</button>
         <p id="login-message" class="ticket-message" role="status"></p>
+        <p>New to Book My Show? <a id="login-register" href="./register.html">Create an account</a>.</p>
     </form>
 </main>
 </body>
