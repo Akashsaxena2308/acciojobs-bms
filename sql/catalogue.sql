@@ -9,8 +9,8 @@ CREATE TABLE IF NOT EXISTS bms_customer
 (
     id    BIGINT PRIMARY KEY AUTO_INCREMENT,
     name  VARCHAR(120) NOT NULL,
-    email VARCHAR(120) NOT NULL
-
+    email VARCHAR(120) NOT NULL,
+    CONSTRAINT uq_bms_customer_email UNIQUE (email)
 );
 
 CREATE TABLE IF NOT EXISTS bms_theatre
@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS bms_show_seat
     show_id          BIGINT NOT NULL,
     physical_seat_id BIGINT NOT NULL,
     price_rupees     INT    NOT NULL,
+    status           VARCHAR(12) NOT NULL DEFAULT 'AVAILABLE',
     UNIQUE (show_id, physical_seat_id),
     FOREIGN KEY (show_id) REFERENCES bms_show (id),
     FOREIGN KEY (physical_seat_id) REFERENCES bms_theatre_seat (id)
