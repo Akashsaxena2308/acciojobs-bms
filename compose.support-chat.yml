@@ -1,0 +1,74 @@
+name: bookmyshow-support
+services:
+  kafka:
+    # Use the pinned Apache Kafka image for this class.
+    image: apache/kafka:4.2.2
+    # Publish selected container ports to the laptop.
+    ports:
+      # Map local port 19092 to Kafka's container port 19092.
+      - "127.0.0.1:19092:19092"
+    environment:
+      # Give this Kafka node the ID 1.
+      KAFKA_NODE_ID: 1
+      # Run one node as both the broker that stores events and the KRaft controller that manages metadata.
+      KAFKA_PROCESS_ROLES: broker,controller
+      # Listen for clients on 19092 and for KRaft controller traffic on 29093.
+      KAFKA_LISTENERS: "PLAINTEXT://:19092,CONTROLLER://:29093"
+      # Tell Java clients running on the laptop to connect to localhost:19092.
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://localhost:19092"
+      # Use the PLAINTEXT protocol for both named listeners in this local demo.
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      # Use the listener named CONTROLLER for KRaft controller traffic.
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Use the listener named PLAINTEXT for broker-to-broker traffic.
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      # Configure the single KRaft voter: node 1 at localhost:29093 inside the container
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@localhost:29093"
+      # Store the internal consumer-offset topic with one replica for our single broker.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      # Store the internal Kafka transaction-state topic with one replica.
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      # Require one in-sync replica for the internal transaction-state topic.
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      # Skip the initial wait for more members when a new consumer group forms.
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Store Kafka log files in this directory inside the container.
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    # Attach persistent storage to the Kafka container.
+    volumes:
+      # Mount the broker-data volume at Kafka's log directory.
+      - broker-data:/var/lib/kafka/data
+    # Configure Docker to check whether Kafka is ready.
+    healthcheck:
+      # Run Kafka's topic-list command inside the container to check that the broker responds.
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:19092", "--list"]
+      # Run the health check every 5 seconds.
+      interval: 5s
+      # Fail an individual check if it takes longer than 8 seconds.
+      timeout: 8s
+      # Mark Kafka unhealthy after 15 consecutive failed checks.
+      retries: 15
+  # Define the Mailpit service, our local test email inbox.
+  mailpit:
+    # Use the pinned Mailpit image for this class.
+    image: axllent/mailpit:v1.27.8
+    # Publish Mailpit's SMTP and browser ports to the laptop.
+    ports:
+      # Map local port 1025 to Mailpit's SMTP port for the notification service.
+      - "127.0.0.1:1025:1025"
+      # Map local port 8025 to Mailpit's web inbox.
+      - "127.0.0.1:8025:8025"
+    # Pass settings into the Mailpit container.
+    environment:
+      # Write Mailpit's message database to this file inside the container.
+      MP_DATABASE: /data/mailpit.db
+    # Attach persistent storage to the Mailpit container.
+    volumes:
+      # Mount the mailpit-data volume at /data to preserve the inbox across restarts.
+      - mailpit-data:/data
+# Declare the named Docker volumes used by these services.
+volumes:
+  # Keep Mailpit's inbox data in this named volume.
+  mailpit-data:
+  # Keep Kafka's event logs in this named volume.
+  broker-data:

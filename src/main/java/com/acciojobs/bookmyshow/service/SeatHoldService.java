@@ -3,10 +3,12 @@ package com.acciojobs.bookmyshow.service;
 import com.acciojobs.bookmyshow.entity.*;
 import com.acciojobs.bookmyshow.exception.BmsConflict;
 import com.acciojobs.bookmyshow.exception.BmsMissing;
+import com.acciojobs.bookmyshow.model.BookingConfirmed;
 import com.acciojobs.bookmyshow.model.HoldTypes;
 import com.acciojobs.bookmyshow.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -29,6 +31,7 @@ public class SeatHoldService {
     private final HoldingLineRepository lines;
     private final HoldClaimRepository claims;
     private final BmsCustomerRepository customers;
+    private final ApplicationEventPublisher events;
 
     public HoldTypes.View hold(long showId, long customerId, HoldTypes.@NonNull Input input){
 
@@ -150,6 +153,22 @@ public class SeatHoldService {
         }
 
         booking.markConfirmed();
+        // ALL DATABASE UPDATED ARE DONE.
+
+        BmsShow show = owned.getFirst().getShowSeat().getShow();
+        BmsCustomer customer = customers.findById(customerId)
+                .orElseThrow(() -> new BmsMissing("Customer not found!"));
+
+        List<String> labels = owned.stream().map(line -> line.getShowSeat()
+                .getPhysicalSeat()
+                .getLabel())
+                .toList();
+
+        int total = owned.stream().mapToInt(HoldLine::getPrice).sum();
+
+        events.publishEvent(new BookingConfirmed(ref, customer.getEmail(), show.getMovie().getTitle(), show.getTheatre().getName()
+                , show.getStartsAt().toString(), labels, total));
+
         return  new HoldTypes.BookingActionView(ref, seatIds, "CONFIRMED");
     }
 
