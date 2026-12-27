@@ -76,7 +76,7 @@ public class BmsSecurity {
                 .authorizeHttpRequests(routes -> routes
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/cinema/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/bms/auth/login", "/bms/customer").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/bms/auth/login", "/bms/customer", "/bms/chat").permitAll()
                         .requestMatchers(HttpMethod.GET, "/bms/movies", "/bms/movies/*",
                                 "/bms/theatre/*", "/bms/shows", "/bms/shows/*/seat").permitAll()
                         .requestMatchers(HttpMethod.POST, "/bms/movies",  "/bms/theatre",  "/bms/theatres/*/layout",
