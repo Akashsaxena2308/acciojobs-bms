@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="./ticketing.css">
     <script src="./booking-api.js" defer></script>
     <script src="./cinema.js" defer></script>
+    <link rel="stylesheet" href="./help-chat.css">
+    <script src="./help-chat.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -94,5 +96,40 @@
     </section>
 </main>
 <footer class="shell"><span class="brand">Book My Show<span class="brand-dot">.</span></span><span>Cinema ticketing project · All showtimes in IST</span></footer>
+<button type="button" id="help-chat-open" class="help-chat-open" aria-controls="help-chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.8-3.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h9M8 15h6"/></svg>
+    Help Chat
+</button>
+<section id="help-chat-panel" class="help-chat-panel" aria-labelledby="help-chat-title" hidden>
+    <header class="help-chat-header">
+        <div><h2 id="help-chat-title">BookMyShow Help</h2><p>Showtimes, theatres, and movie runtimes</p></div>
+        <button type="button" id="help-chat-close" aria-label="Close Help Chat">×</button>
+    </header>
+    <div id="help-chat-log" class="help-chat-log" role="log" aria-live="polite" aria-relevant="additions">
+        <p class="help-chat-bubble">Hi! Ask me when a movie is playing or how long it runs.</p>
+    </div>
+    <p id="help-chat-signin" class="help-chat-signin" hidden><a href="./login.html?next=%2Fcinema%2Findex.html%3Fchat%3D1">Sign in to chat</a></p>
+    <form id="help-chat-form" class="help-chat-form">
+        <input id="help-chat-question" aria-label="Your question" placeholder="When is Doomsday playing?" maxlength="500" required>
+        <button type="submit" id="help-chat-send">Send</button>
+    </form>
+</section>
+<dialog id="help-workflow" class="help-workflow" aria-labelledby="help-workflow-title">
+    <header class="help-workflow-header">
+        <h2 id="help-workflow-title">Workflow for this reply</h2>
+        <form method="dialog"><button type="submit" aria-label="Close workflow" autofocus>×</button></form>
+    </header>
+    <div class="help-workflow-canvas">
+        <ol id="help-workflow-nodes" class="help-workflow-nodes" aria-label="Steps in execution order"></ol>
+    </div>
+    <section class="help-workflow-inspector" aria-live="polite" aria-atomic="true">
+        <h3 id="help-workflow-step-title"></h3>
+        <p id="help-workflow-step-detail"></p>
+        <div class="help-workflow-payloads">
+            <div><h4>Input</h4><pre id="help-workflow-step-input" tabindex="0"></pre></div>
+            <div><h4>Output</h4><pre id="help-workflow-step-output" tabindex="0"></pre></div>
+        </div>
+    </section>
+</dialog>
 </body>
 </html>
